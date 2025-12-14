@@ -1,0 +1,136 @@
+# Network Anomaly Detection System Configuration
+
+# Data Configuration
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  sample_path: "data/samples"
+  train_split: 0.7
+  validation_split: 0.15
+  test_split: 0.15
+  random_seed: 42
+
+# Preprocessing Configuration
+preprocessing:
+  normalization_method: "standard"  # Options: standard, minmax, robust
+  handle_missing: "drop"  # Options: drop, mean, median, forward_fill
+  handle_infinite: "clip"  # Options: clip, drop, replace_max
+  
+  # Feature Selection
+  feature_selection:
+    method: "correlation"  # Options: correlation, variance, importance
+    threshold: 0.05
+    max_features: 50
+  
+  # Features to exclude (non-predictive)
+  exclude_features:
+    - "Timestamp"
+    - "Flow ID"
+    - "Source IP"
+    - "Destination IP"
+    - "Source Port"
+    - "Destination Port"
+
+# Autoencoder Model Configuration
+autoencoder:
+  architecture:
+    input_dim: null  # Will be set based on selected features
+    encoding_dims: [64, 32, 16, 8]  # Encoder layer dimensions
+    latent_dim: 4  # Bottleneck dimension
+    activation: "relu"
+    output_activation: "sigmoid"
+  
+  training:
+    epochs: 100
+    batch_size: 256
+    learning_rate: 0.001
+    optimizer: "adam"
+    loss: "mse"  # Mean squared error for reconstruction
+    early_stopping:
+      enabled: true
+      patience: 10
+      min_delta: 0.0001
+    
+  # Anomaly Detection
+  anomaly_threshold: 0.95  # Percentile of reconstruction errors on normal data
+  
+  # Model Saving
+  save_path: "models/autoencoder"
+  save_format: "keras"  # Options: keras, h5
+
+# Baseline Models Configuration
+baselines:
+  isolation_forest:
+    n_estimators: 100
+    contamination: 0.1  # Expected proportion of anomalies
+    max_samples: "auto"
+    random_state: 42
+    
+  one_class_svm:
+    kernel: "rbf"
+    gamma: "scale"
+    nu: 0.1  # Upper bound on fraction of outliers
+    
+  local_outlier_factor:
+    n_neighbors: 20
+    contamination: 0.1
+    novelty: true  # Enable for prediction on new data
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "false_positive_rate"
+    - "confusion_matrix"
+  
+  # Cross-validation
+  cross_validation:
+    enabled: false
+    folds: 5
+  
+  # Results
+  results_path: "results"
+  save_plots: true
+  plot_format: "png"  # Options: png, pdf, svg
+
+# Zeek Integration Configuration
+zeek:
+  log_path: "logs/zeek"
+  log_file: "conn.log"
+  monitoring:
+    enabled: false
+    interval_seconds: 5  # How often to check for new logs
+    batch_size: 1000  # Process logs in batches
+  
+  # Alert Configuration
+  alerts:
+    threshold: 0.8  # Anomaly score threshold for alerting
+    log_path: "logs/alerts.log"
+    severity_levels:
+      low: [0.6, 0.7]
+      medium: [0.7, 0.85]
+      high: [0.85, 1.0]
+
+# System Analysis Configuration
+system:
+  performance_monitoring:
+    enabled: true
+    measure_latency: true
+    measure_throughput: true
+    measure_resource_usage: true
+  
+  # Logging
+  logging:
+    level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+    file: "logs/system.log"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Computational Resources
+compute:
+  use_gpu: true  # Use GPU if available
+  gpu_memory_fraction: 0.8  # Fraction of GPU memory to use
+  n_jobs: -1  # Number of CPU cores for parallel processing (-1 = all)

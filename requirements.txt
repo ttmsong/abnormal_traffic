@@ -1,0 +1,41 @@
+# Core Data Science Libraries
+numpy==1.23.5
+pandas==1.5.3
+scipy==1.10.1
+
+# Machine Learning
+scikit-learn==1.2.2
+imbalanced-learn==0.10.1
+
+# Deep Learning
+tensorflow==2.12.0
+keras==2.12.0
+
+# Visualization
+matplotlib==3.7.1
+seaborn==0.12.2
+plotly==5.14.1
+
+# Configuration Management
+pyyaml==6.0
+python-dotenv==1.0.0
+
+# Zeek Log Parsing
+pyzmq==25.0.2
+zeek==4.0.0
+
+# Progress Bars
+tqdm==4.65.0
+
+# Jupyter Notebooks
+jupyter==1.0.0
+ipykernel==6.22.0
+ipywidgets==8.0.6
+
+# Testing
+pytest==7.3.1
+pytest-cov==4.0.0
+
+# Utilities
+joblib==1.2.0
+python-dateutil==2.8.2
